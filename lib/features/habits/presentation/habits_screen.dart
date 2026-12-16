@@ -315,8 +315,7 @@ class _WeeklyMatrixView extends ConsumerWidget {
               const DataColumn(label: Text('Habit')),
               ...weekDays.map(
                 (d) => DataColumn(
-                  label: Text(DateFormat('E
-dd').format(d)),
+                  label: Text(DateFormat('E dd').format(d)),
                 ),
               ),
             ],

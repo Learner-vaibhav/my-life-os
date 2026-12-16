@@ -566,8 +566,7 @@ class _TradeJournalTab extends ConsumerWidget {
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                     subtitle: Text(
-                      '${DateFormat('dd MMM yyyy').format(t.tradeDate)} • Bias: ${t.higherTimeframeBias} • POI: ${t.higherTimeframePoi}
-Entry: ${t.entryPrice} | SL: ${t.stopLoss} | TP: ${t.takeProfit} | RR: 1:${t.plannedRr.toStringAsFixed(1)}',
+                      '${DateFormat('dd MMM yyyy').format(t.tradeDate)} • Bias: ${t.higherTimeframeBias} • POI: ${t.higherTimeframePoi}\nEntry: ${t.entryPrice} | SL: ${t.stopLoss} | TP: ${t.takeProfit} | RR: 1:${t.plannedRr.toStringAsFixed(1)}',
                     ),
                     isThreeLine: true,
                     trailing: Column(

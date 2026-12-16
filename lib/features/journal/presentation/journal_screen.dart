@@ -104,13 +104,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         final done = blocks
                             .where((b) => b.status == 'completed')
                             .map((b) => '• ${b.title}')
-                            .join('
-');
+                            .join('\n');
                         final pending = blocks
                             .where((b) => b.status != 'completed')
                             .map((b) => '• ${b.title}')
-                            .join('
-');
+                            .join('\n');
                         setState(() {
                           _completedCtrl.text = done;
                           _incompleteCtrl.text = pending;
