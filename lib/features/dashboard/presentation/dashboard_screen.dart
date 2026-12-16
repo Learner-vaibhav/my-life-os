@@ -253,8 +253,11 @@ class _ActiveAndNextRow extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 6),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+crossAxisAlignment: WrapCrossAlignment.center,
+spacing: 8,
+runSpacing: 8,
                     children: [
                       Text(
                         '${formatMinutesOfDay(active.startMinutes)} – ${formatMinutesOfDay(active.endMinutes)} • ${active.category.toUpperCase()}',
