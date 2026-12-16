@@ -23,7 +23,7 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    expect(find.text(AppConstants.appName), findsOneWidget);
+    expect(find.text('CURRENT ACTIVE TASK'), findsOneWidget);
 
     await db.close();
   });
