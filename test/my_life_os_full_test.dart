@@ -5,6 +5,7 @@ import 'package:my_life_os/core/constants/app_constants.dart';
 import 'package:my_life_os/core/database/app_database.dart';
 import 'package:my_life_os/core/database/database_provider.dart';
 import 'package:my_life_os/main.dart';
+import 'package:my_life_os/features/dashboard/providers/dashboard_providers.dart';
 
 void main() {
   late AppDatabase db;
@@ -111,13 +112,22 @@ void main() {
       (WidgetTester tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          liveClockProvider.overrideWith(
+            (ref) => Stream<DateTime>.value(DateTime.now()),
+          ),
+        ],
         child: const MyLifeOsApp(),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text(AppConstants.appName), findsOneWidget);
     expect(find.textContaining('Sleep Advisory'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppConstants.appName), findsOneWidget);
   });
 }
